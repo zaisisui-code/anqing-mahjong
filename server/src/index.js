@@ -18,6 +18,18 @@ const roomManager = new RoomManager(io);
 io.on('connection', (socket) => {
   console.log(`玩家连接: ${socket.id}`);
 
+  // 设置昵称
+  socket.on('set-name', (data) => {
+    console.log(`玩家 ${socket.id} 设置昵称: ${data.name}`);
+    socket.playerName = data.name;
+  });
+
+  // 获取房间列表
+  socket.on('get-room-list', () => {
+    const roomList = roomManager.getRoomList();
+    socket.emit('room-list', roomList);
+  });
+
   // 加入房间
   socket.on('join-room', (data) => {
     roomManager.joinRoom(socket, data);
